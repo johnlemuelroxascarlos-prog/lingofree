@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spanish Lesson 1 - LingoFree</title>
+    <style>
+        /* Exact theme styles match index.html for visual continuity */
+        :root, [data-theme="blue"] {
+            --bg-body: #f4f6f9;
+            --bg-card: #ffffff;
+            --text-main: #2c3e50;
+            --text-muted: #7f8c8d;
+            --primary: #2980b9;
+            --secondary: #34495e;
+            --accent: #2ecc71;
+            --accent-hover: #27ae60;
+            --border: #e2e8f0;
+        }
+        [data-theme="dark"] {
+            --bg-body: #121212; --bg-card: #1e1e1e; --text-main: #e0e0e0; --text-muted: #a0a0a0;
+            --primary: #1f1f1f; --secondary: #2d2d2d; --accent: #03dac6; --accent-hover: #018786; --border: #333333;
+        }
+        [data-theme="pastel"] {
+            --bg-body: #faf5ef; --bg-card: #ffffff; --text-main: #4a3f35; --text-muted: #8a7a6e;
+            --primary: #e8d7cd; --secondary: #f0e5de; --accent: #b5c9c3; --accent-hover: #93aba2; --border: #f3ebe1;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif; line-height: 1.6; margin: 0; padding: 0;
+            color: var(--text-main); background-color: var(--bg-body);
+        }
+        .container { width: 90%; max-width: 700px; margin: 0 auto; padding: 20px; }
+        
+        nav { background: var(--secondary); padding: 12px 0; text-align: left; }
+        nav a { color: white; text-decoration: none; font-weight: bold; margin-left: 20px; }
+        [data-theme="pastel"] nav a { color: var(--text-main); }
+
+        main { background: var(--bg-card); padding: 30px; border-radius: 12px; margin-top: 30px; border: 1px solid var(--border); }
+        
+        /* Quiz Interface Box Styles */
+        .quiz-container { margin-top: 25px; padding: 20px; background: var(--bg-body); border-radius: 8px; }
+        .quiz-option {
+            display: block; width: 100%; padding: 12px; margin: 10px 0; text-align: left;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px;
+            cursor: pointer; font-size: 1rem; color: var(--text-main); font-weight: 600;
+        }
+        .quiz-option:hover { background: var(--border); }
+        .feedback { margin-top: 15px; font-weight: bold; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">← Back to Dashboard</a>
+    </nav>
+
+    <div class="container">
+        <main>
+            <h1>Lesson 1: Common Greetings</h1>
+            <p>In Spanish, greeting tones change depending on the time of day. Review these foundational blocks:</p>
+            
+            <ul>
+                <li><strong>Hola:</strong> Hello (Universal)</li>
+                <li><strong>Buenos días:</strong> Good morning</li>
+                <li><strong>Buenas tardes:</strong> Good afternoon</li>
+            </ul>
+
+            <!-- Interactive Quiz Section -->
+            <div class="quiz-container">
+                <h3>Interactive Checkpoint:</h3>
+                <p>What is the correct Spanish phrase for <strong>"Good morning"</strong>?</p>
+                
+                <button class="quiz-option" onclick="checkAnswer(false, this)">A) Hola</button>
+                <button class="quiz-option" onclick="checkAnswer(true, this)">B) Buenos días</button>
+                <button class="quiz-option" onclick="checkAnswer(false, this)">C) Buenas tardes</button>
+
+                <div id="quiz-feedback" class="feedback"></div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Interactive checking function
+        function checkAnswer(isCorrect, element) {
+            const feedbackBox = document.getElementById('quiz-feedback');
+            if (isCorrect) {
+                feedbackBox.textContent = "🎉 Correct! Excellent job.";
+                feedbackBox.style.color = "#2ecc71";
+            } else {
+                feedbackBox.textContent = "❌ Try again! Review the list choices above.";
+                feedbackBox.style.color = "#e74c3c";
+            }
+        }
+
+        // Apply theme persistence across pages
+        const savedTheme = localStorage.getItem('user-selected-theme');
+        if (savedTheme) { document.documentElement.setAttribute('data-theme', savedTheme); }
+    </script>
+</body>
+</html>
